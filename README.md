@@ -7,52 +7,80 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+## CRUD Rápido - Laboratorio de Desarrollo de Software VII  
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Autor  
+Luisa De Gracia
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Profesora  
+Irina Fong - Curso: Desarrollo de Software VII  
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Descripción del Laboratorio  
+Este laboratorio consiste en el desarrollo de una aplicación web utilizando Laravel 12, enfocada en la implementación de un sistema CRUD (Create, Read, Update, Delete) para la gestión de productos. La aplicación permite registrar, visualizar, actualizar y eliminar productos almacenados en una base de datos, utilizando Blade para las vistas y Bootstrap para el diseño de la interfaz.
 
-## Learning Laravel
+## Problemas Encontrados y Resueltos  
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Error en la Conexión a la Base de Datos  
+Durante la ejecución del proyecto, la aplicación no lograba conectarse correctamente a la base de datos debido a una configuración incorrecta en el archivo `.env`.  
+**Solución:** Se verificaron y corrigieron los parámetros de conexión como DB_DATABASE, DB_USERNAME y DB_PASSWORD.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Rutas No Reconocidas  
+Al intentar acceder a ciertas vistas, se generaban errores 404 debido a rutas mal definidas en el archivo `web.php`.  
+**Solución:** Se reorganizaron las rutas utilizando resource controllers (`Route::resource`) para asegurar una correcta navegación entre las vistas.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 3. Problemas al Mostrar Datos en la Vista  
+Los productos no se mostraban en la tabla principal debido a un error en el paso de datos desde el controlador hacia la vista.  
+**Solución:** Se corrigió el método `index()` en el controlador para enviar correctamente los datos mediante `compact()` o `with()`.
 
-## Agentic Development
+## Funcionalidades Implementadas  
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Creación de Producto  
+Formulario que permite ingresar nuevos productos al sistema con sus respectivos atributos.
+![Creación Producto](images/formulario_creacion.jpeg)
+Mensaje de confirmación de producto creado.
+![Creación Producto](images/creacion_producto.jpeg)
+
+### Visualización de Productos  
+Listado dinámico de productos almacenados en la base de datos.
+![Visualización Producto](images/visualizacion_producto.jpeg)
+
+### Edición de Producto  
+Formulario que permite modificar la información de un producto existente.
+![Edición Producto](images/formulario_act_producto.jpeg)
+Mensaje de confirmación de producto actualizado correctamente.
+![Edición Producto](images/act_producto.jpeg)
+
+### Eliminación de Producto  
+Opción para eliminar productos registrados en el sistema.
+![Eliminación Producto](images/eliminacion_producto.jpeg)
+
+## Tecnologías Utilizadas  
+- PHP 8.2  
+- Laravel 12  
+- Blade  
+- Bootstrap  
+- MySQL  
+- Node.js y NPM  
+
+## Instalación y Uso  
 
 ```bash
-composer require laravel/boost --dev
+# Instalar dependencias
+composer install
+npm install
 
-php artisan boost:install
-```
+# Configurar variables de entorno
+cp .env.example .env
+php artisan key:generate
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+# Ejecutar migraciones
+php artisan migrate
 
-## Contributing
+# Iniciar servidor
+php artisan serve
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Compilar assets (desarrollo)
+npm run dev
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Compilar assets (producción)
+npm run build
